@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<!-- 
+    PÁGINA PRINCIPAL DE ESTILOPET
+    Este es el archivo HTML principal que estructura toda la página web.
+    Contiene: encabezado, menú de navegación, secciones de contenido y formularios.
+-->
+
+<!-- lang="es": Indica que el idioma del documento es español (mejora accesibilidad y SEO) -->
+<html lang="es">
+
+<!-- HEAD: Contiene metadatos e información sobre el documento -->
+<head>
+    <!-- charset="UTF-8": Define la codificación de caracteres (permite usar acentos, ñ, etc.) -->
+    <meta charset="UTF-8">
+    
+    <!-- viewport: Configuración para dispositivos móviles -->
+    <!-- width=device-width: Hace que el ancho de la página sea igual al ancho del dispositivo -->
+    <!-- initial-scale=1.0: Establece el zoom inicial al 100% -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- title: Título que aparece en la pestaña del navegador -->
+    <title>EstiloPet - Servicios de Belleza por Ayuda a Animales</title>
+    
+    <!-- link: Conecta el archivo CSS externo con este HTML -->
+    <!-- rel="stylesheet": Indica que es una hoja de estilos -->
+    <!-- href: Ruta al archivo CSS (./assets/styles.css) -->
+    <link rel="stylesheet" href="./assets/styles.css">
+</head>
+
+<!-- BODY: Contiene todo el contenido visible de la página -->
+<body>
+    <!-- ============================================
+         ENCABEZADO FIJO (HEADER)
+         ============================================ -->
+    
+    <!-- header: Sección semántica que representa el encabezado de la página -->
+    <!-- class="header-fijo": Clase CSS que hace que el header se mantenga fijo al hacer scroll -->
+    <header class="header-fijo">
+        <!-- div: Contenedor para agrupar elementos del header -->
+        <!-- class="contenedor-header": Clase CSS que centra y limita el ancho del contenido -->
+        <div class="contenedor-header">
+            
+            <!-- LOGO DEL ENCABEZADO -->
+            <!-- div class="logo": Contenedor para el logo de EstiloPet -->
+            <div class="logo">
+                <!-- img: Imagen del logo -->
+                <!-- src: Ruta a la imagen del logo -->
+                <!-- alt: Texto alternativo que se muestra si la imagen no carga (mejora accesibilidad) -->
+                <!-- class="logo-imagen": Clase CSS para estilizar la imagen -->
+                <img src="./assets/estilopte.logo.jpeg" alt="EstiloPet Logo" class="logo-imagen">
+                
+                <!-- h1: Título principal de la página (también visible junto al logo) -->
+                <!-- Los motores de búsqueda usan h1 para entender el tema principal -->
+                <h1>EstiloPet</h1>
+            </div>
+            
+            <!-- BOTÓN HAMBURGUESA (MENÚ MÓVIL) -->
+            <!-- button: Botón interactivo que abre/cierra el menú en dispositivos móviles -->
+            <!-- class="boton-hamburguesa": Clase CSS para estilizar el botón -->
+            <!-- id="boton-hamburguesa": ID único para poder acceder al elemento con JavaScript -->
+            <!-- aria-label: Texto que describen los lectores de pantalla (mejora accesibilidad) -->
+            <button class="boton-hamburguesa" id="boton-hamburguesa" aria-label="Abrir menú">
+                <!-- span: Cada línea del botón hamburguesa (son 3 líneas horizontales) -->
+                <!-- class="linea-hamburguesa": Clase CSS que crea las líneas visuales del botón -->
+                <span class="linea-hamburguesa"></span>
+                <span class="linea-hamburguesa"></span>
+                <span class="linea-hamburguesa"></span>
+            </button>
+            
+            <!-- MENÚ DE NAVEGACIÓN -->
+            <!-- nav: Elemento semántico que representa la navegación principal -->
+            <!-- class="menu-navegacion": Clase CSS para estilizar el menú -->
+            <!-- id="menu-navegacion": ID único para acceder al elemento con JavaScript -->
+            <nav class="menu-navegacion" id="menu-navegacion">
+                <!-- ul: Lista no ordenada que contiene los enlaces del menú -->
+                <ul>
+                    <!-- li: Cada elemento de la lista -->
+                    <!-- a: Enlace (anchor) que navega a una sección de la página -->
+                    <!-- href="#inicio": Ancla a la sección con id="inicio" (scroll suave) -->
+                    <!-- class="enlace-nav": Clase CSS para estilizar los enlaces -->
+                    <li><a href="#inicio" class="enlace-nav">Inicio</a></li>
+                    <li><a href="#sobre-nosotros" class="enlace-nav">Sobre Nosotros</a></li>
+                    <li><a href="#servicios" class="enlace-nav">Servicios</a></li>
+                    <li><a href="#como-ayudar" class="enlace-nav">Cómo Ayudar</a></li>
+                    <li><a href="#registro" class="enlace-nav">Registro</a></li>
+                    <li><a href="#contacto" class="enlace-nav">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================
+         SECCIÓN HERO (PORTADA/INICIO)
+         ============================================ -->
+    
+    <!-- section: Sección semántica que agrupa contenido relacionado -->
+    <!-- id="inicio": ID único que permite navegar a esta sección con #inicio -->
+    <!-- class="hero": Clase CSS que aplica estilos de portada (fondo de imagen, texto grande, etc.) -->
+    <section id="inicio" class="hero">
+        <!-- div: Contenedor para el contenido de la sección hero -->
+        <!-- class="contenido-hero": Clase CSS que centra y estiliza el contenido -->
+        <div class="contenido-hero">
+            <!-- h2: Título secundario de la sección -->
+            <!-- class="logo-hero": Clase CSS para estilizar el título principal de la portada -->
+            <h2 class="logo-hero">EstiloPet</h2>
+            
+            <!-- p: Párrafo con texto descriptivo -->
+            <!-- class="texto-inspirador": Clase CSS que estiliza el texto principal -->
+            <p class="texto-inspirador">Transformando la belleza en ayuda para nuestros amigos peludos. Intercambia servicios de belleza por apoyo a fundaciones de animales.</p>
+            
+            <!-- a: Enlace que funciona como botón de llamada a la acción (CTA) -->
+            <!-- href="#registro": Navega a la sección de registro -->
+            <!-- class="boton-cta": Clase CSS que estiliza el botón como un CTA llamativo -->
+            <a href="#registro" class="boton-cta">Únete Ahora</a>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN "SOBRE NOSOTROS"
+         ============================================ -->
+    
+    <!-- section: Sección que explica qué es EstiloPet -->
+    <!-- id="sobre-nosotros": ID único para navegación con #sobre-nosotros -->
+    <!-- class="seccion": Clase CSS genérica para todas las secciones -->
+    <section id="sobre-nosotros" class="seccion">
+        <!-- div class="contenedor": Contenedor que limita el ancho y centra el contenido -->
+        <div class="contenedor">
+            <!-- h2: Título de la sección -->
+            <!-- class="titulo-seccion": Clase CSS que estiliza todos los títulos de sección -->
+            <h2 class="titulo-seccion">Sobre EstiloPet</h2>
+            
+            <!-- div: Contenedor para el contenido de texto -->
+            <!-- class="contenido-sobre": Clase CSS que estiliza el contenido de esta sección -->
+            <div class="contenido-sobre">
+                <!-- p: Párrafos que explican la misión y propósito de EstiloPet -->
+                <p>EstiloPet es un proyecto sin fines de lucro que busca crear un puente entre los servicios de belleza y el bienestar animal. Nuestra misión es facilitar el intercambio de servicios de belleza profesional (maquillaje, peinados y cuidado de uñas) por ayuda a fundaciones de animales.</p>
+                <p>Creemos que todos podemos contribuir al cuidado y protección de los animales necesitados, ya sea donando tiempo como voluntario, proporcionando medicamentos, ofreciendo cuidado directo o realizando donaciones económicas.</p>
+                <p>Al participar en EstiloPet, no solo te verás hermosa, sino que también estarás haciendo una diferencia positiva en la vida de muchos animales que necesitan ayuda.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN DE SERVICIOS DE BELLEZA
+         ============================================ -->
+    
+    <!-- section: Sección que muestra los servicios disponibles -->
+    <!-- id="servicios": ID único para navegación con #servicios -->
+    <!-- class="seccion servicios": Clases CSS para estilizar la sección -->
+    <section id="servicios" class="seccion servicios">
+        <div class="contenedor">
+            <!-- h2: Título de la sección -->
+            <h2 class="titulo-seccion">Servicios de Belleza</h2>
+            
+            <!-- p: Subtítulo descriptivo -->
+            <p class="subtitulo-seccion">Ofrecemos estos servicios a cambio de tu ayuda a fundaciones de animales</p>
+            
+            <!-- div class="grid-servicios": Contenedor con diseño de grid (CSS Grid) -->
+            <!-- Grid crea un diseño de columnas responsivo -->
+            <div class="grid-servicios">
+                
+                <!-- TARJETA DE SERVICIO: Maquillaje -->
+                <!-- div class="tarjeta-servicio": Tarjeta individual para cada servicio -->
+                <div class="tarjeta-servicio">
+                    <!-- div class="icono-servicio": Contenedor para el emoji/icono -->
+                    <div class="icono-servicio">💄</div>
+                    <!-- h3: Título del servicio -->
+                    <h3>Maquillaje</h3>
+                    <!-- p: Descripción del servicio -->
+                    <p>Servicios profesionales de maquillaje para eventos especiales, ocasiones diarias o sesiones fotográficas. Nuestros profesionales te ayudarán a lucir radiante.</p>
+                </div>
+                
+                <!-- TARJETA DE SERVICIO: Peinados -->
+                <div class="tarjeta-servicio">
+                    <div class="icono-servicio">✂️</div>
+                    <h3>Peinados</h3>
+                    <p>Cortes de cabello modernos, peinados para eventos y estilizado profesional. Transformamos tu look con técnicas actuales y productos de calidad.</p>
+                </div>
+                
+                <!-- TARJETA DE SERVICIO: Cuidado de Uñas -->
+                <div class="tarjeta-servicio">
+                    <div class="icono-servicio">💅</div>
+                    <h3>Cuidado de Uñas</h3>
+                    <p>Manicure y pedicure profesional, esmaltado permanente, uñas acrílicas y diseños personalizados. Cuida tus manos y pies con estilo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN "CÓMO AYUDAR"
+         ============================================ -->
+    
+    <!-- section: Sección que explica las formas de ayudar -->
+    <!-- id="como-ayudar": ID único para navegación con #como-ayudar -->
+    <!-- class="seccion como-ayudar": Clases CSS para estilizar la sección -->
+    <section id="como-ayudar" class="seccion como-ayudar">
+        <div class="contenedor">
+            <!-- h2: Título de la sección -->
+            <h2 class="titulo-seccion">Cómo Ayudar</h2>
+            
+            <!-- p: Subtítulo descriptivo -->
+            <p class="subtitulo-seccion">Existen varias formas de participar y hacer una diferencia</p>
+            
+            <!-- div class="grid-ayuda": Contenedor con diseño de grid para las tarjetas de ayuda -->
+            <div class="grid-ayuda">
+                
+                <!-- TARJETA DE AYUDA: Donar Tiempo -->
+                <!-- div class="tarjeta-ayuda": Tarjeta individual para cada forma de ayudar -->
+                <div class="tarjeta-ayuda">
+                    <!-- div class="icono-ayuda": Contenedor para el emoji/icono -->
+                    <div class="icono-ayuda">⏰</div>
+                    <!-- h3: Título de la forma de ayudar -->
+                    <h3>Donar Tiempo</h3>
+                    <!-- p: Descripción de cómo ayudar -->
+                    <p>Únete como voluntario en nuestras fundaciones aliadas. Ayuda con paseos, alimentación, limpieza y cuidado directo de los animales.</p>
+                </div>
+                
+                <!-- TARJETA DE AYUDA: Medicamentos -->
+                <div class="tarjeta-ayuda">
+                    <div class="icono-ayuda">💊</div>
+                    <h3>Medicamentos</h3>
+                    <p>Dona medicamentos veterinarios, vacunas o insumos médicos necesarios para el cuidado de los animales rescatados.</p>
+                </div>
+                
+                <!-- TARJETA DE AYUDA: Cuidado Temporal -->
+                <div class="tarjeta-ayuda">
+                    <div class="icono-ayuda">🏠</div>
+                    <h3>Cuidado Temporal</h3>
+                    <p>Ofrécete como hogar temporal para animales que necesitan rehabilitación o están en proceso de adopción.</p>
+                </div>
+                
+                <!-- TARJETA DE AYUDA: Donaciones Económicas -->
+                <div class="tarjeta-ayuda">
+                    <div class="icono-ayuda">💰</div>
+                    <h3>Donaciones Económicas</h3>
+                    <p>Contribuye con donaciones económicas que ayudarán a cubrir gastos de alimentación, atención médica y mantenimiento de las fundaciones.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN DE REGISTRO DE USUARIOS
+         ============================================ -->
+    
+    <!-- section: Sección que contiene el formulario de registro -->
+    <!-- id="registro": ID único para navegación con #registro -->
+    <!-- class="seccion registro": Clases CSS para estilizar la sección -->
+    <section id="registro" class="seccion registro">
+        <!-- div class="contenedor": Contenedor que limita el ancho del formulario -->
+        <div class="contenedor">
+            <!-- h2: Título principal de la sección -->
+            <h2 class="titulo-seccion">Registro</h2>
+            
+            <!-- p: Subtítulo descriptivo de la sección -->
+            <p class="subtitulo-seccion">Únete a EstiloPet y comienza a hacer la diferencia</p>
+            
+            <!-- DIV PARA MENSAJES DE ÉXITO O ERROR -->
+            <!-- id="mensaje-registro": ID único para acceder al elemento con JavaScript -->
+            <!-- style="display: none": Oculto por defecto, se mostrará cuando haya un mensaje -->
+            <!-- El JavaScript mostrará mensajes aquí cuando el usuario envíe el formulario -->
+            <div id="mensaje-registro" style="display: none; padding: 1rem; border-radius: 8px; margin-bottom: 2rem; text-align: center;"></div>
+            
+            <!-- FORMULARIO DE REGISTRO -->
+            <!-- form: Elemento que agrupa los campos del formulario -->
+            <!-- class="formulario-registro": Clase CSS para estilizar el formulario -->
+            <!-- id="formulario-registro": ID único para acceder al formulario con JavaScript -->
+            <!-- No tiene action ni method porque el envío se maneja con JavaScript (fetch API) -->
+            <form class="formulario-registro" id="formulario-registro">
+                
+                <!-- GRUPO DE CAMPOS: Nombre Completo -->
+                <!-- div class="grupo-formulario": Contenedor para cada campo del formulario -->
+                <div class="grupo-formulario">
+                    <!-- label: Etiqueta descriptiva del campo (mejora accesibilidad) -->
+                    <!-- for="nombre": Conecta el label con el input mediante el ID -->
+                    <label for="nombre">Nombre Completo *</label>
+                    
+                    <!-- input: Campo de texto para ingresar el nombre -->
+                    <!-- type="text": Tipo de entrada de texto -->
+                    <!-- id="nombre": ID único que conecta con el label -->
+                    <!-- name="nombre": Nombre del campo (se usa al enviar datos) -->
+                    <!-- required: Atributo HTML5 que valida que el campo no esté vacío -->
+                    <!-- placeholder: Texto de ejemplo que aparece dentro del campo -->
+                    <input type="text" id="nombre" name="nombre" required placeholder="Ingresa tu nombre completo">
+                </div>
+                
+                <!-- GRUPO DE CAMPOS: Correo Electrónico -->
+                <div class="grupo-formulario">
+                    <!-- label: Etiqueta para el campo de correo -->
+                    <label for="correo">Correo Electrónico *</label>
+                    
+                    <!-- input type="email": Campo especializado para correos (valida formato) -->
+                    <!-- El navegador valida automáticamente que tenga formato de email -->
+                    <input type="email" id="correo" name="correo" required placeholder="tu@correo.com">
+                </div>
+                
+                <!-- GRUPO DE CAMPOS: Teléfono -->
+                <div class="grupo-formulario">
+                    <label for="telefono">Teléfono *</label>
+                    
+                    <!-- input type="tel": Campo especializado para números de teléfono -->
+                    <!-- En móviles, muestra el teclado numérico -->
+                    <input type="tel" id="telefono" name="telefono" required placeholder="1234567890">
+                </div>
+                
+                <!-- GRUPO DE CAMPOS: Tipo de Ayuda (Select/Dropdown) -->
+                <div class="grupo-formulario">
+                    <label for="tipo-ayuda">Tipo de Ayuda *</label>
+                    
+                    <!-- select: Menú desplegable con opciones predefinidas -->
+                    <!-- id="tipo-ayuda": ID único del campo -->
+                    <!-- name="tipo-ayuda": Nombre del campo -->
+                    <!-- required: Valida que se seleccione una opción -->
+                    <select id="tipo-ayuda" name="tipo-ayuda" required>
+                        <!-- option: Cada opción del menú desplegable -->
+                        <!-- value="": Valor vacío para la opción por defecto -->
+                        <option value="">Selecciona una opción</option>
+                        
+                        <!-- option value="voluntariado": Valor que se enviará al servidor -->
+                        <!-- El texto visible es "Voluntariado" -->
+                        <option value="voluntariado">Voluntariado</option>
+                        <option value="medicamento">Medicamentos</option>
+                        <option value="donaciones">Donaciones</option>
+                        <option value="cuido">Cuido</option>
+                    </select>
+                </div>
+                
+                <!-- GRUPO DE CAMPOS: Comentarios Adicionales (Textarea) -->
+                <div class="grupo-formulario">
+                    <!-- Este campo NO tiene required porque es opcional -->
+                    <label for="comentarios">Comentarios Adicionales</label>
+                    
+                    <!-- textarea: Campo de texto multilínea para comentarios largos -->
+                    <!-- rows="5": Define la altura inicial del campo (5 líneas) -->
+                    <!-- id="comentarios": ID único del campo -->
+                    <!-- name="comentarios": Nombre del campo -->
+                    <textarea id="comentarios" name="comentarios" rows="5" placeholder="Cuéntanos más sobre cómo deseas ayudar..."></textarea>
+                </div>
+                
+                <!-- BOTÓN DE ENVIO -->
+                <!-- button type="submit": Botón que envía el formulario -->
+                <!-- type="submit": Activa el evento submit del formulario -->
+                <!-- class="boton-enviar": Clase CSS para estilizar el botón -->
+                <button type="submit" class="boton-enviar">Enviar Registro</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN DE CONTACTO
+         ============================================ -->
+    
+    <!-- section: Sección de contacto con formulario e información -->
+    <!-- id="contacto": ID único para navegación con #contacto -->
+    <!-- class="seccion contacto": Clases CSS para estilizar la sección -->
+    <section id="contacto" class="seccion contacto">
+        <div class="contenedor">
+            <!-- h2: Título de la sección -->
+            <h2 class="titulo-seccion">Contacto</h2>
+            
+            <!-- p: Subtítulo descriptivo -->
+            <p class="subtitulo-seccion">¿Tienes preguntas o necesitas más información? Estamos aquí para ayudarte. Escríbenos y te responderemos a la brevedad.</p>
+            
+            <!-- div class="contenedor-contacto": Contenedor con grid de 2 columnas -->
+            <!-- Una columna para el formulario, otra para la información de contacto -->
+            <div class="contenedor-contacto">
+                
+                <!-- FORMULARIO DE CONTACTO -->
+                <!-- form: Formulario de contacto (actualmente no tiene funcionalidad backend) -->
+                <!-- action="#": No envía a ningún lugar (formulario estático) -->
+                <!-- method="POST": Método HTTP para enviar datos (no se usa actualmente) -->
+                <form class="formulario-contacto" action="#" method="POST">
+                    <!-- GRUPO: Nombre -->
+                    <div class="grupo-formulario-contacto">
+                        <label for="nombre-contacto">Nombre Completo *</label>
+                        <input type="text" id="nombre-contacto" name="nombre-contacto" required placeholder="Ingresa tu nombre completo">
+                    </div>
+                    
+                    <!-- GRUPO: Correo -->
+                    <div class="grupo-formulario-contacto">
+                        <label for="correo-contacto">Correo Electrónico *</label>
+                        <input type="email" id="correo-contacto" name="correo-contacto" required placeholder="tu@correo.com">
+                    </div>
+                    
+                    <!-- GRUPO: Mensaje -->
+                    <div class="grupo-formulario-contacto">
+                        <label for="mensaje-contacto">Mensaje *</label>
+                        <textarea id="mensaje-contacto" name="mensaje-contacto" rows="6" required placeholder="Escribe tu mensaje aquí..."></textarea>
+                    </div>
+                    
+                    <!-- BOTÓN DE ENVIO -->
+                    <button type="submit" class="boton-enviar-contacto">Enviar Mensaje</button>
+                </form>
+
+                <!-- DATOS DE CONTACTO -->
+                <!-- div class="datos-contacto": Contenedor para información de contacto -->
+                <div class="datos-contacto">
+                    <!-- h3: Título de la sección de datos -->
+                    <h3 class="titulo-datos">Información de Contacto</h3>
+                    
+                    <!-- ITEM: Redes Sociales -->
+                    <!-- div class="item-contacto": Item individual de contacto -->
+                    <div class="item-contacto">
+                        <!-- div class="icono-contacto": Contenedor para el emoji/icono -->
+                        <div class="icono-contacto">🌐</div>
+                        
+                        <!-- div class="info-item": Contenedor para la información -->
+                        <div class="info-item">
+                            <!-- h4: Título del item -->
+                            <h4>Síguenos en Instagram</h4>
+                            
+                            <!-- div class="redes-contacto": Contenedor para los enlaces de redes -->
+                            <div class="redes-contacto">
+                                <!-- a: Enlace a Instagram -->
+                                <!-- href: URL de Instagram -->
+                                <!-- target="_blank": Abre el enlace en una nueva pestaña -->
+                                <!-- rel="noopener noreferrer": Medidas de seguridad para enlaces externos -->
+                                <!-- aria-label: Texto para lectores de pantalla -->
+                                <!-- class="red-contacto": Clase CSS para estilizar el enlace como botón -->
+                                <a href="https://www.instagram.com/estilopet.co?igsh=M2Jsd2M5ZGN1ZGpo" target="_blank" rel="noopener noreferrer" class="red-contacto" aria-label="Instagram">📷 Instagram</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PIE DE PÁGINA (FOOTER)
+         ============================================ -->
+    
+    <!-- footer: Elemento semántico que representa el pie de página -->
+    <!-- class="footer": Clase CSS para estilizar el footer -->
+    <footer class="footer">
+        <!-- div class="contenedor": Contenedor que limita el ancho del contenido -->
+        <div class="contenedor">
+            <!-- div class="contenido-footer": Contenedor principal del footer -->
+            <div class="contenido-footer">
+                
+                <!-- INFO DEL FOOTER -->
+                <!-- div class="info-footer": Información sobre EstiloPet -->
+                <div class="info-footer">
+                    <!-- h3: Título del footer -->
+                    <h3>EstiloPet</h3>
+                    <!-- p: Descripción breve -->
+                    <p>Transformando la belleza en ayuda para animales</p>
+                </div>
+                
+                <!-- REDES SOCIALES -->
+                <!-- div class="redes-sociales": Sección de redes sociales -->
+                <div class="redes-sociales">
+                    <!-- h4: Título de la sección -->
+                    <h4>Síguenos</h4>
+                    
+                    <!-- div class="iconos-redes": Contenedor para los enlaces de redes -->
+                    <div class="iconos-redes">
+                        <!-- a: Enlace a Instagram -->
+                        <!-- href: URL de Instagram -->
+                        <!-- target="_blank": Abre en nueva pestaña -->
+                        <!-- rel="noopener noreferrer": Seguridad para enlaces externos -->
+                        <!-- class="red-social": Clase CSS para estilizar el enlace -->
+                        <a href="https://www.instagram.com/estilopet.co?igsh=M2Jsd2M5ZGN1ZGpo" target="_blank" rel="noopener noreferrer" class="red-social" aria-label="Instagram">📷 Instagram</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DERECHOS DE AUTOR -->
+            <!-- div class="derechos": Sección de derechos de autor -->
+            <div class="derechos">
+                <!-- p: Copyright -->
+                <!-- &copy;: Símbolo de copyright (©) -->
+                <p>&copy; 2024 EstiloPet. Todos los derechos reservados.</p>
+                <!-- p: Información adicional -->
+                <p>Proyecto sin fines de lucro</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript para el menú hamburguesa -->
+    <script src="script.js"></script>
+    
+    <!-- ============================================
+         JAVASCRIPT PARA EL FORMULARIO DE REGISTRO
+         ============================================ -->
+    
+    <!-- script: Etiqueta que contiene código JavaScript -->
+    <!-- Este script maneja el envío del formulario usando la API Fetch -->
+    <script>
+        /**
+         * IIFE (Immediately Invoked Function Expression)
+         * Función que se ejecuta inmediatamente al cargar la página
+         * Evita que las variables se mezclen con el scope global
+         */
+        (function() {
+            // 'use strict': Activa el modo estricto para mayor seguridad
+            'use strict';
+            
+            // ============================================
+            // OBTENER ELEMENTOS DEL DOM
+            // ============================================
+            
+            // getElementById: Busca el formulario por su ID
+            // formulario: Referencia al elemento <form> del registro
+            const formulario = document.getElementById('formulario-registro');
+            
+            // mensajeDiv: Referencia al div donde se mostrarán los mensajes de éxito/error
+            const mensajeDiv = document.getElementById('mensaje-registro');
+            
+            // ============================================
+            // FUNCIÓN PARA MOSTRAR MENSAJES
+            // ============================================
+            
+            /**
+             * mostrarMensaje: Muestra un mensaje de éxito o error al usuario
+             * 
+             * @param {string} mensaje - El texto a mostrar
+             * @param {string} tipo - 'exito' o 'error' (determina los colores)
+             */
+            function mostrarMensaje(mensaje, tipo) {
+                // Mostrar el div de mensaje (estaba oculto con display: none)
+                mensajeDiv.style.display = 'block';
+                
+                // Establecer el texto del mensaje
+                // textContent es más seguro que innerHTML porque no ejecuta código HTML
+                mensajeDiv.textContent = mensaje;
+                
+                // Aplicar estilos según el tipo de mensaje
+                if (tipo === 'exito') {
+                    // Colores verdes para mensajes de éxito
+                    mensajeDiv.style.backgroundColor = '#d4edda';  // Fondo verde claro
+                    mensajeDiv.style.color = '#155724';            // Texto verde oscuro
+                    mensajeDiv.style.border = '1px solid #c3e6cb'; // Borde verde
+                } else {
+                    // Colores rojos para mensajes de error
+                    mensajeDiv.style.backgroundColor = '#f8d7da';  // Fondo rojo claro
+                    mensajeDiv.style.color = '#721c24';            // Texto rojo oscuro
+                    mensajeDiv.style.border = '1px solid #f5c6cb'; // Borde rojo
+                }
+                
+                // Desplazar automáticamente la página hacia el mensaje
+                // behavior: 'smooth' - desplazamiento suave
+                // block: 'nearest' - alinea el mensaje lo más cerca posible
+                mensajeDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            
+            // ============================================
+            // EVENT LISTENER PARA EL ENVÍO DEL FORMULARIO
+            // ============================================
+            
+            // Verificar que el formulario existe antes de agregar el event listener
+            if (formulario) {
+                // addEventListener: Escucha el evento 'submit' del formulario
+                // 'submit': Se dispara cuando el usuario hace clic en "Enviar Registro"
+                formulario.addEventListener('submit', function(e) {
+                    // e: Objeto del evento que contiene información sobre el submit
+                    
+                    // preventDefault(): Evita el comportamiento por defecto del formulario
+                    // Sin esto, el formulario intentaría recargar la página
+                    e.preventDefault();
+                    
+                    // ============================================
+                    // RECOPILAR DATOS DEL FORMULARIO
+                    // ============================================
+                    
+                    // Crear un objeto con los datos del formulario
+                    // Los nombres de las propiedades deben coincidir con lo que espera el servidor
+                    const datos = {
+                        // getElementById('nombre'): Busca el campo de nombre
+                        // .value: Obtiene el valor ingresado por el usuario
+                        // .trim(): Elimina espacios en blanco al inicio y final
+                        nombre_completo: document.getElementById('nombre').value.trim(),
+                        correo: document.getElementById('correo').value.trim(),
+                        telefono: document.getElementById('telefono').value.trim(),
+                        servicio_interes: document.getElementById('tipo-ayuda').value,
+                        comentario_adicional: document.getElementById('comentarios').value.trim()
+                    };
+                    
+                    // ============================================
+                    // VALIDACIÓN DEL LADO DEL CLIENTE
+                    // ============================================
+                    
+                    // Verificar que todos los campos obligatorios tengan valor
+                    // Si falta alguno, mostrar mensaje de error y detener el proceso
+                    if (!datos.nombre_completo || !datos.correo || !datos.telefono || !datos.servicio_interes) {
+                        mostrarMensaje('Por favor, completa todos los campos obligatorios.', 'error');
+                        return; // Detener la ejecución aquí
+                    }
+                    
+                    // ============================================
+                    // DESHABILITAR EL BOTÓN MIENTRAS SE PROCESA
+                    // ============================================
+                    
+                    // querySelector: Busca el botón de envío dentro del formulario
+                    const botonEnviar = formulario.querySelector('button[type="submit"]');
+                    
+                    // disabled: Deshabilita el botón para evitar múltiples envíos
+                    botonEnviar.disabled = true;
+                    
+                    // textContent: Cambia el texto del botón para indicar que está procesando
+                    botonEnviar.textContent = 'Enviando...';
+                    
+                    // ============================================
+                    // ENVIAR DATOS A LA API DE NODE.JS
+                    // ============================================
+                    
+                    // fetch: API moderna de JavaScript para hacer peticiones HTTP
+                    // '/api/usuarios': Ruta del servidor donde se enviarán los datos
+                    fetch('/api/usuarios', {
+                        // method: 'POST': Método HTTP para enviar datos (crear nuevo recurso)
+                        method: 'POST',
+                        
+                        // headers: Información adicional sobre la petición
+                        headers: {
+                            // 'Content-Type': Indica que enviamos datos en formato JSON
+                            'Content-Type': 'application/json',
+                        },
+                        
+                        // body: Los datos que se envían al servidor
+                        // JSON.stringify: Convierte el objeto JavaScript a formato JSON (string)
+                        body: JSON.stringify(datos)
+                    })
+                    // .then(): Se ejecuta cuando la petición termina (éxito o error de red)
+                    .then(response => {
+                        // response: Objeto que contiene la respuesta del servidor
+                        
+                        // response.ok: true si el código de estado es 200-299
+                        // Si no es ok, significa que hubo un error (400, 500, etc.)
+                        if (!response.ok) {
+                            // Convertir la respuesta a JSON y rechazar la promesa
+                            // Esto permite que el .catch() capture el error
+                            return response.json().then(err => Promise.reject(err));
+                        }
+                        
+                        // Si todo está bien, convertir la respuesta a JSON
+                        return response.json();
+                    })
+                    // .then(): Se ejecuta si la petición fue exitosa
+                    .then(data => {
+                        // data: Objeto JSON devuelto por el servidor
+                        
+                        // Mostrar mensaje de éxito
+                        mostrarMensaje('¡Registro realizado con éxito! Gracias por unirte a EstiloPet.', 'exito');
+                        
+                        // reset(): Limpia todos los campos del formulario
+                        formulario.reset();
+                        
+                        // setTimeout: Ejecuta una función después de un tiempo determinado
+                        // 5000: 5000 milisegundos = 5 segundos
+                        setTimeout(() => {
+                            // Ocultar el mensaje después de 5 segundos
+                            mensajeDiv.style.display = 'none';
+                        }, 5000);
+                    })
+                    // .catch(): Se ejecuta si hay un error (red, servidor, validación, etc.)
+                    .catch(error => {
+                        // error: Objeto que contiene información sobre el error
+                        
+                        // error.message: Mensaje de error del servidor (si existe)
+                        // || 'Error...': Si no hay mensaje, usar uno por defecto
+                        const mensajeError = error.message || 'Error al registrar el usuario. Por favor, intenta nuevamente.';
+                        
+                        // Mostrar el mensaje de error
+                        mostrarMensaje(mensajeError, 'error');
+                    })
+                    // .finally(): Se ejecuta siempre, sin importar si fue éxito o error
+                    .finally(() => {
+                        // Rehabilitar el botón para que el usuario pueda intentar de nuevo
+                        botonEnviar.disabled = false;
+                        
+                        // Restaurar el texto original del botón
+                        botonEnviar.textContent = 'Enviar Registro';
+                    });
+                });
+            }
+        // Fin de la IIFE
+        })();
+    </script>
+</body>
+</html>
+

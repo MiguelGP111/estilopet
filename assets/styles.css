@@ -1,0 +1,1776 @@
+/* ============================================
+   RESET Y ESTILOS BASE
+   ============================================ */
+
+/**
+ * HOJA DE ESTILOS CSS PARA ESTILOPET
+ * 
+ * Este archivo contiene todos los estilos visuales de la página.
+ * Está organizado en secciones para facilitar la lectura y mantenimiento.
+ */
+
+/* ============================================
+   RESET UNIVERSAL
+   ============================================ */
+
+/**
+ * Selector universal (*): Aplica estilos a TODOS los elementos HTML
+ * Esto es un "reset CSS" que elimina los estilos por defecto del navegador
+ */
+* {
+    /* margin: 0: Elimina todos los márgenes externos por defecto */
+    margin: 0;
+    
+    /* padding: 0: Elimina todos los rellenos internos por defecto */
+    padding: 0;
+    
+    /* box-sizing: border-box: Hace que el padding y border se incluyan en el ancho/alto total */
+    /* Sin esto, si defines width: 100px y padding: 10px, el ancho real sería 120px */
+    /* Con border-box, el ancho total es exactamente 100px (incluyendo padding y border) */
+    box-sizing: border-box;
+}
+
+/* ============================================
+   DESPLAZAMIENTO SUAVE
+   ============================================ */
+
+/**
+ * html: Estilos para el elemento raíz de la página
+ */
+html {
+    /* scroll-behavior: smooth: Hace que cuando haces clic en enlaces de anclaje (#inicio, etc.) */
+    /* la página se desplace suavemente en lugar de saltar de golpe */
+    scroll-behavior: smooth;
+}
+
+/* ============================================
+   ESTILOS BASE DEL CUERPO
+   ============================================ */
+
+/**
+ * body: Estilos para el cuerpo principal de la página
+ */
+body {
+    /* font-family: Lista de fuentes en orden de preferencia */
+    /* El navegador usará la primera fuente disponible en el sistema */
+    /* -apple-system: Fuente del sistema en macOS/iOS */
+    /* BlinkMacSystemFont: Fuente del sistema en macOS */
+    /* 'Segoe UI': Fuente de Windows */
+    /* 'Roboto', 'Oxygen', etc.: Fuentes de Android/Linux */
+    /* sans-serif: Fuente genérica sin serifas como respaldo final */
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    
+    /* line-height: 1.7: Espacio entre líneas (interlineado) */
+    /* 1.7 significa 1.7 veces el tamaño de la fuente (mejora legibilidad) */
+    line-height: 1.7;
+    
+    /* color: Color del texto principal */
+    /* #4a4a4a: Gris oscuro para buen contraste */
+    color: #4a4a4a;
+    
+    /* background-color: Color de fondo de la página */
+    /* #fefefe: Blanco ligeramente grisáceo (más suave que blanco puro) */
+    background-color: #fefefe;
+    
+    /* -webkit-font-smoothing: Suaviza el texto en navegadores WebKit (Chrome, Safari) */
+    /* antialiased: Hace que el texto se vea más nítido en pantallas */
+    -webkit-font-smoothing: antialiased;
+    
+    /* -moz-osx-font-smoothing: Similar al anterior pero para Firefox en macOS */
+    /* grayscale: Suaviza el texto usando escala de grises */
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   ENCABEZADO FIJO (HEADER)
+   ============================================ */
+
+/**
+ * .header-fijo: Estilos para el encabezado que se mantiene fijo al hacer scroll
+ * Este elemento siempre está visible en la parte superior de la página
+ */
+.header-fijo {
+    /* position: fixed: Hace que el elemento se mantenga en una posición fija en la ventana */
+    /* A diferencia de absolute, fixed se posiciona respecto a la ventana del navegador */
+    position: fixed;
+    
+    /* top: 0: Lo coloca en la parte superior de la ventana */
+    top: 0;
+    
+    /* left: 0: Lo alinea al lado izquierdo */
+    left: 0;
+    
+    /* width: 100%: Ocupa todo el ancho de la ventana */
+    width: 100%;
+    
+    /* background-color: Color de fondo con transparencia */
+    /* rgba(255, 255, 255, 0.98): Blanco casi opaco (98% opaco, 2% transparente) */
+    background-color: rgba(255, 255, 255, 0.98);
+    
+    /* backdrop-filter: blur(10px): Efecto de desenfoque del contenido detrás del header */
+    /* Crea un efecto "glassmorphism" (vidrio esmerilado) */
+    backdrop-filter: blur(10px);
+    
+    /* box-shadow: Sombra que da profundidad al header */
+    /* 0 2px 20px: sin desplazamiento horizontal, 2px hacia abajo, 20px de difuminado */
+    /* rgba(139, 154, 127, 0.08): Color de la sombra (verde grisáceo muy transparente) */
+    box-shadow: 0 2px 20px rgba(139, 154, 127, 0.08);
+    
+    /* z-index: 1000: Establece la "capa" del elemento (qué tan arriba está) */
+    /* Un valor alto asegura que el header esté por encima de otros elementos */
+    z-index: 1000;
+    
+    /* padding: 1.2rem 0: Relleno vertical de 1.2rem (arriba y abajo), sin relleno horizontal */
+    padding: 1.2rem 0;
+    
+    /* transition: all 0.3s ease: Transición suave para todos los cambios de estilo */
+    /* 0.3s: Duración de la transición en segundos */
+    /* ease: Curva de animación (inicio lento, medio rápido, final lento) */
+    transition: all 0.3s ease;
+}
+
+/**
+ * .contenedor-header: Contenedor interno que limita el ancho del contenido del header
+ */
+.contenedor-header {
+    /* max-width: 1200px: Ancho máximo del contenido (se adapta en pantallas más pequeñas) */
+    max-width: 1200px;
+    
+    /* margin: 0 auto: Centra el contenedor horizontalmente */
+    /* 0: sin margen vertical, auto: margen automático horizontal (centra) */
+    margin: 0 auto;
+    
+    /* padding: 0 30px: Sin relleno vertical, 30px de relleno horizontal (izquierda y derecha) */
+    padding: 0 30px;
+    
+    /* display: flex: Activa Flexbox para organizar los elementos hijos */
+    display: flex;
+    
+    /* justify-content: space-between: Distribuye el espacio entre los elementos */
+    /* El logo a la izquierda, el menú a la derecha */
+    justify-content: space-between;
+    
+    /* align-items: center: Alinea verticalmente los elementos al centro */
+    align-items: center;
+    
+    /* position: relative: Permite posicionar elementos hijos de forma absoluta respecto a este */
+    position: relative;
+}
+
+/* ============================================
+   LOGO DEL ENCABEZADO
+   ============================================ */
+
+/**
+ * .logo: Contenedor para el logo (imagen y texto)
+ */
+.logo {
+    /* display: flex: Usa Flexbox para alinear la imagen y el texto */
+    display: flex;
+    
+    /* align-items: center: Alinea verticalmente la imagen y el texto */
+    align-items: center;
+    
+    /* gap: 0.5rem: Espacio entre la imagen y el texto (0.5rem = ~8px) */
+    gap: 0.5rem;
+}
+
+/**
+ * .logo h1: Estilos para el texto del logo "EstiloPet"
+ */
+.logo h1 {
+    /* color: Color de texto (aunque se verá transparente por el gradiente) */
+    color: #9db892;
+    
+    /* font-size: 1.9rem: Tamaño de fuente grande (1.9 veces el tamaño base) */
+    font-size: 1.9rem;
+    
+    /* font-weight: 700: Texto en negrita (700 = bold) */
+    font-weight: 700;
+    
+    /* letter-spacing: -0.5px: Reduce el espacio entre letras (hace el texto más compacto) */
+    letter-spacing: -0.5px;
+    
+    /* background: linear-gradient: Crea un gradiente de color */
+    /* 135deg: Ángulo del gradiente (135 grados = diagonal de abajo-izquierda a arriba-derecha) */
+    /* #9db892 0%: Color inicial (verde) al inicio */
+    /* #a8c5a0 100%: Color final (verde más claro) al final */
+    background: linear-gradient(135deg, #9db892 0%, #a8c5a0 100%);
+    
+    /* -webkit-background-clip: text: Recorta el fondo al área del texto */
+    /* Esto hace que el gradiente solo se vea donde hay texto */
+    -webkit-background-clip: text;
+    
+    /* -webkit-text-fill-color: transparent: Hace el texto transparente */
+    /* Esto permite ver el gradiente de fondo a través del texto */
+    -webkit-text-fill-color: transparent;
+    
+    /* background-clip: text: Versión estándar del recorte (para navegadores modernos) */
+    background-clip: text;
+    
+    /* margin: 0: Elimina márgenes por defecto del h1 */
+    margin: 0;
+}
+
+/**
+ * .logo-imagen: Estilos para cuando se usa una imagen como logo
+ */
+.logo-imagen {
+    /* max-height: 50px: Altura máxima de la imagen (se ajusta proporcionalmente) */
+    max-height: 50px;
+    
+    /* width: auto: El ancho se ajusta automáticamente manteniendo la proporción */
+    width: auto;
+    
+    /* height: auto: La altura se ajusta automáticamente manteniendo la proporción */
+    height: auto;
+    
+    /* object-fit: contain: Ajusta la imagen dentro del espacio sin distorsionarla */
+    /* Si la imagen es más grande, se reduce proporcionalmente */
+    object-fit: contain;
+    
+    /* display: block: Hace que la imagen sea un elemento de bloque (no inline) */
+    display: block;
+}
+
+/* ============================================
+   BOTÓN HAMBURGUESA (MENÚ MÓVIL)
+   ============================================ */
+
+/**
+ * .boton-hamburguesa: Botón con tres líneas horizontales que abre/cierra el menú en móviles
+ * Este botón solo es visible y funcional en dispositivos móviles
+ */
+.boton-hamburguesa {
+    /* display: flex: Activa Flexbox para organizar las tres líneas */
+    display: flex;
+    
+    /* flex-direction: column: Organiza los elementos hijos en columna (vertical) */
+    /* Esto hace que las tres líneas se apilen una debajo de la otra */
+    flex-direction: column;
+    
+    /* justify-content: space-around: Distribuye el espacio uniformemente alrededor de las líneas */
+    /* Crea espacio entre las tres líneas del botón */
+    justify-content: space-around;
+    
+    /* width: 35px: Ancho fijo del botón */
+    width: 35px;
+    
+    /* height: 35px: Altura fija del botón */
+    height: 35px;
+    
+    /* background: transparent: Sin color de fondo (transparente) */
+    background: transparent;
+    
+    /* border: none: Elimina el borde por defecto del botón */
+    border: none;
+    
+    /* cursor: pointer: Cambia el cursor a una mano cuando se pasa sobre el botón */
+    cursor: pointer;
+    
+    /* padding: 0: Sin relleno interno */
+    padding: 0;
+    
+    /* z-index: 1001: Z-index más alto que el header (1000) para estar siempre visible */
+    z-index: 1001;
+    
+    /* position: relative: Permite posicionar elementos hijos de forma absoluta */
+    position: relative;
+}
+
+/**
+ * .linea-hamburguesa: Cada una de las tres líneas del botón hamburguesa
+ */
+.linea-hamburguesa {
+    /* width: 100%: Ocupa todo el ancho del botón (35px) */
+    width: 100%;
+    
+    /* height: 3px: Altura de cada línea (3 píxeles) */
+    height: 3px;
+    
+    /* background-color: #9db892: Color verde que coincide con el tema del sitio */
+    background-color: #9db892;
+    
+    /* border-radius: 3px: Bordes redondeados (hace las líneas ligeramente redondeadas) */
+    border-radius: 3px;
+    
+    /* transition: all 0.3s ease: Transición suave para todas las propiedades */
+    /* Esto anima las líneas cuando se transforman en X */
+    transition: all 0.3s ease;
+    
+    /* transform-origin: center: Punto de origen para las transformaciones (rotaciones) */
+    /* Las transformaciones se aplican desde el centro de la línea */
+    transform-origin: center;
+}
+
+/* ============================================
+   ESTADO ACTIVO DEL BOTÓN HAMBURGUESA
+   ============================================ */
+
+/**
+ * Cuando el botón tiene la clase "activo", las líneas se transforman en una X
+ * .boton-hamburguesa.activo: Se aplica cuando el botón está activo (menú abierto)
+ */
+
+/* Primera línea: Rota 45 grados y se mueve hacia abajo-derecha */
+.boton-hamburguesa.activo .linea-hamburguesa:nth-child(1) {
+    /* transform: rotate(45deg): Rota la línea 45 grados */
+    /* translate(8px, 8px): Mueve la línea 8px hacia abajo y 8px hacia la derecha */
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+/* Segunda línea: Se desvanece y se mueve hacia la izquierda */
+.boton-hamburguesa.activo .linea-hamburguesa:nth-child(2) {
+    /* opacity: 0: Hace la línea invisible (transparente) */
+    opacity: 0;
+    
+    /* translateX(-10px): Mueve la línea 10px hacia la izquierda antes de desaparecer */
+    transform: translateX(-10px);
+}
+
+/* Tercera línea: Rota -45 grados y se mueve hacia arriba-derecha */
+.boton-hamburguesa.activo .linea-hamburguesa:nth-child(3) {
+    /* transform: rotate(-45deg): Rota la línea -45 grados (en sentido contrario) */
+    /* translate(8px, -8px): Mueve la línea 8px hacia arriba y 8px hacia la derecha */
+    transform: rotate(-45deg) translate(8px, -8px);
+}
+
+/* ============================================
+   MENÚ DE NAVEGACIÓN MÓVIL
+   ============================================ */
+
+/**
+ * .menu-navegacion: Menú de navegación que se despliega desde el header
+ * Está oculto por defecto y se muestra cuando se hace clic en el botón hamburguesa
+ */
+.menu-navegacion {
+    /* position: absolute: Posiciona el menú respecto al contenedor-header */
+    position: absolute;
+    
+    /* top: 100%: Lo coloca justo debajo del header (100% de la altura del header) */
+    top: 100%;
+    
+    /* left: 0: Lo alinea al lado izquierdo */
+    left: 0;
+    
+    /* width: 100%: Ocupa todo el ancho del contenedor */
+    width: 100%;
+    
+    /* background-color: Fondo blanco casi opaco */
+    background-color: rgba(255, 255, 255, 0.98);
+    
+    /* backdrop-filter: blur(10px): Efecto de desenfoque del contenido detrás */
+    backdrop-filter: blur(10px);
+    
+    /* box-shadow: Sombra que da profundidad al menú */
+    box-shadow: 0 4px 20px rgba(139, 154, 127, 0.15);
+    
+    /* max-height: 0: Altura máxima de 0 (oculto por defecto) */
+    max-height: 0;
+    
+    /* overflow: hidden: Oculta el contenido que se desborda (oculta el menú cuando está cerrado) */
+    overflow: hidden;
+    
+    /* transition: Transiciones suaves para múltiples propiedades */
+    /* max-height, padding y opacity se animan cuando cambian */
+    transition: max-height 0.4s ease, padding 0.4s ease, opacity 0.4s ease;
+    
+    /* padding: 0: Sin relleno cuando está cerrado */
+    padding: 0;
+    
+    /* opacity: 0: Completamente transparente (invisible) */
+    opacity: 0;
+    
+    /* visibility: hidden: Oculta el elemento (no se puede interactuar con él) */
+    visibility: hidden;
+}
+
+/**
+ * .menu-navegacion.activo: Estado cuando el menú está abierto
+ * Se aplica cuando el usuario hace clic en el botón hamburguesa
+ */
+.menu-navegacion.activo {
+    /* max-height: 500px: Altura máxima suficiente para mostrar todo el menú */
+    max-height: 500px;
+    
+    /* padding: 1.5rem 0: Relleno vertical para dar espacio al contenido */
+    padding: 1.5rem 0;
+    
+    /* opacity: 1: Completamente opaco (visible) */
+    opacity: 1;
+    
+    /* visibility: visible: Hace el elemento visible y permite interactuar con él */
+    visibility: visible;
+}
+
+.menu-navegacion ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0 30px;
+}
+
+.menu-navegacion li {
+    position: relative;
+    width: 100%;
+    border-bottom: 1px solid rgba(157, 184, 146, 0.1);
+}
+
+.menu-navegacion li:last-child {
+    border-bottom: none;
+}
+
+.menu-navegacion a,
+.enlace-nav {
+    text-decoration: none;
+    color: #5a5a5a;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 1rem 0;
+    transition: all 0.3s ease;
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+/* Efecto hover en enlaces del menú */
+.menu-navegacion a::after,
+.enlace-nav::after {
+    display: none;
+}
+
+.menu-navegacion a:hover,
+.enlace-nav:hover {
+    color: #9db892;
+    background-color: rgba(157, 184, 146, 0.05);
+    padding-left: 1rem;
+}
+
+/* ============================================
+   SECCIÓN HERO (INICIO)
+   ============================================ */
+
+/**
+ * .hero: Sección principal de la página (portada/landing)
+ * Esta sección tiene una imagen de fondo y texto superpuesto
+ */
+.hero {
+    /* margin-top: 80px: Espacio superior para compensar el header fijo */
+    /* El header tiene position: fixed, así que necesita este margen */
+    margin-top: 80px;
+    
+    /* background-image: Imagen de fondo de la sección hero */
+    /* url("./hero.pettycare.png"): Ruta a la imagen de fondo */
+    /* IMPORTANTE: Reemplaza esta ruta con tu imagen de fondo real */
+    background-image: url("./hero.pettycare.png");
+    
+    /* background-size: cover: Hace que la imagen cubra todo el espacio */
+    /* La imagen se ajusta manteniendo su proporción, recortando si es necesario */
+    background-size: cover;
+    
+    /* background-position: center: Centra la imagen horizontal y verticalmente */
+    background-position: center;
+    
+    /* background-repeat: no-repeat: Evita que la imagen se repita */
+    background-repeat: no-repeat;
+    
+    /* background-attachment: fixed: Hace que la imagen se mantenga fija al hacer scroll */
+    /* Crea un efecto "parallax" donde la imagen no se mueve pero el contenido sí */
+    background-attachment: fixed;
+    
+    /* padding: 120px 20px: Relleno vertical grande (120px) y horizontal pequeño (20px) */
+    padding: 120px 20px;
+    
+    /* text-align: center: Centra el texto horizontalmente */
+    text-align: center;
+    
+    /* min-height: 600px: Altura mínima de la sección (600 píxeles) */
+    /* Asegura que la sección tenga suficiente altura incluso en pantallas pequeñas */
+    min-height: 600px;
+    
+    /* display: flex: Activa Flexbox para centrar el contenido verticalmente */
+    display: flex;
+    
+    /* align-items: center: Centra el contenido verticalmente */
+    align-items: center;
+    
+    /* justify-content: center: Centra el contenido horizontalmente */
+    justify-content: center;
+    
+    /* position: relative: Permite posicionar elementos hijos de forma absoluta */
+    position: relative;
+    
+    /* overflow: hidden: Oculta cualquier contenido que se desborde */
+    overflow: hidden;
+}
+
+/**
+ * .hero::before: Pseudo-elemento que crea una superposición oscura sobre la imagen
+ * Esto mejora la legibilidad del texto blanco sobre la imagen de fondo
+ */
+.hero::before {
+    /* content: '': Requerido para que el pseudo-elemento se muestre */
+    /* Sin content, el pseudo-elemento no existe */
+    content: '';
+    
+    /* position: absolute: Posiciona el elemento respecto al .hero */
+    position: absolute;
+    
+    /* top, left, right, bottom: 0: Hace que cubra todo el espacio del .hero */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    
+    /* background: rgba(0, 0, 0, 0.4): Fondo negro semi-transparente */
+    /* 0.4 = 40% de opacidad (oscurece la imagen para que el texto sea más legible) */
+    background: rgba(0, 0, 0, 0.4);
+    
+    /* pointer-events: none: Permite que los clics pasen a través de este elemento */
+    /* Sin esto, la superposición bloquearía la interacción con elementos debajo */
+    pointer-events: none;
+    
+    /* z-index: 0: Coloca esta capa por debajo del contenido (z-index: 1) */
+    z-index: 0;
+}
+
+/**
+ * .contenido-hero: Contenedor para el texto y botón de la sección hero
+ */
+.contenido-hero {
+    /* max-width: 850px: Limita el ancho del contenido para mejor legibilidad */
+    max-width: 850px;
+    
+    /* position: relative: Permite usar z-index para estar sobre la superposición */
+    position: relative;
+    
+    /* z-index: 1: Coloca este contenido por encima de ::before (z-index: 0) */
+    z-index: 1;
+}
+
+/**
+ * .logo-hero: Título principal "EstiloPet" en la sección hero
+ */
+.logo-hero {
+    /* font-size: 4rem: Tamaño de fuente muy grande (4 veces el tamaño base) */
+    font-size: 4rem;
+    
+    /* font-weight: 700: Texto en negrita */
+    font-weight: 700;
+    
+    /* letter-spacing: -1px: Reduce el espacio entre letras (texto más compacto) */
+    letter-spacing: -1px;
+    
+    /* margin-bottom: 2rem: Espacio inferior para separar del siguiente elemento */
+    margin-bottom: 2rem;
+    
+    /* background: linear-gradient: Gradiente blanco para el texto */
+    /* Esto crea un efecto de texto con gradiente de color */
+    background: linear-gradient(135deg, #ffffff 0%, #f0f8f0 100%);
+    
+    /* -webkit-background-clip: text: Recorta el gradiente al área del texto */
+    -webkit-background-clip: text;
+    
+    /* -webkit-text-fill-color: transparent: Hace el texto transparente */
+    /* Permite ver el gradiente a través del texto */
+    -webkit-text-fill-color: transparent;
+    
+    /* background-clip: text: Versión estándar del recorte */
+    background-clip: text;
+    
+    /* text-shadow: Sombra del texto para darle profundidad */
+    /* 0 2px 10px: sin desplazamiento horizontal, 2px hacia abajo, 10px de difuminado */
+    /* rgba(0, 0, 0, 0.3): Sombra negra semi-transparente */
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/**
+ * .texto-inspirador: Texto descriptivo principal de la sección hero
+ */
+.texto-inspirador {
+    /* font-size: 1.35rem: Tamaño de fuente grande para el texto principal */
+    font-size: 1.35rem;
+    
+    /* color: #ffffff: Texto blanco para contraste con el fondo oscurecido */
+    color: #ffffff;
+    
+    /* margin-bottom: 2.5rem: Espacio inferior antes del botón */
+    margin-bottom: 2.5rem;
+    
+    /* line-height: 1.9: Interlineado amplio para mejor legibilidad */
+    line-height: 1.9;
+    
+    /* font-weight: 400: Peso normal (no negrita) */
+    font-weight: 400;
+    
+    /* text-shadow: Sombra del texto para mejorar legibilidad sobre la imagen */
+    /* rgba(0, 0, 0, 0.5): Sombra negra más oscura para mejor contraste */
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Botón de llamada a la acción */
+.boton-cta {
+    display: inline-block;
+    padding: 16px 42px;
+    background: linear-gradient(135deg, #9db892 0%, #a8c5a0 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(157, 184, 146, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.boton-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(157, 184, 146, 0.4);
+    background: linear-gradient(135deg, #8ca881 0%, #9db892 100%);
+}
+
+/* ============================================
+   CONTENEDOR GENERAL Y ESTRUCTURA
+   ============================================ */
+
+/**
+ * .contenedor: Contenedor principal que limita el ancho y centra el contenido
+ * Se usa en todas las secciones para mantener un diseño consistente
+ */
+.contenedor {
+    /* max-width: 1200px: Ancho máximo del contenido (se adapta en pantallas más pequeñas) */
+    max-width: 1200px;
+    
+    /* margin: 0 auto: Centra el contenedor horizontalmente */
+    /* 0: sin margen vertical, auto: margen automático horizontal */
+    margin: 0 auto;
+    
+    /* padding: 70px 30px: Relleno vertical (70px) y horizontal (30px) */
+    padding: 70px 30px;
+}
+
+/**
+ * .seccion: Clase genérica aplicada a todas las secciones principales
+ * Proporciona espaciado vertical consistente
+ */
+.seccion {
+    /* padding: 90px 0: Relleno vertical grande (arriba y abajo) para separar secciones */
+    padding: 90px 0;
+}
+
+/**
+ * .titulo-seccion: Estilos para todos los títulos principales de sección
+ * (ej: "Servicios de Belleza", "Cómo Ayudar", "Registro", etc.)
+ */
+.titulo-seccion {
+    /* text-align: center: Centra el título horizontalmente */
+    text-align: center;
+    
+    /* font-size: 2.8rem: Tamaño de fuente muy grande para los títulos */
+    font-size: 2.8rem;
+    
+    /* color: #7a9570: Color verde oscuro que coincide con el tema */
+    color: #7a9570;
+    
+    /* margin-bottom: 1rem: Espacio inferior antes del subtítulo */
+    margin-bottom: 1rem;
+    
+    /* font-weight: 700: Texto en negrita para hacerlo destacar */
+    font-weight: 700;
+    
+    /* letter-spacing: -0.5px: Reduce el espacio entre letras (texto más compacto) */
+    letter-spacing: -0.5px;
+}
+
+/**
+ * .subtitulo-seccion: Estilos para los subtítulos descriptivos de cada sección
+ */
+.subtitulo-seccion {
+    /* text-align: center: Centra el subtítulo */
+    text-align: center;
+    
+    /* color: #6b6b6b: Color gris para texto secundario */
+    color: #6b6b6b;
+    
+    /* font-size: 1.15rem: Tamaño de fuente ligeramente mayor que el texto normal */
+    font-size: 1.15rem;
+    
+    /* margin-bottom: 3.5rem: Espacio inferior antes del contenido principal */
+    margin-bottom: 3.5rem;
+    
+    /* font-weight: 400: Peso normal (no negrita) */
+    font-weight: 400;
+    
+    /* max-width: 700px: Limita el ancho para mejor legibilidad */
+    max-width: 700px;
+    
+    /* margin-left: auto y margin-right: auto: Centra el subtítulo */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ============================================
+   SECCIÓN SOBRE NOSOTROS
+   ============================================ */
+
+/**
+ * .contenido-sobre: Contenedor para el texto de la sección "Sobre EstiloPet"
+ */
+.contenido-sobre {
+    /* max-width: 900px: Limita el ancho para mejor legibilidad del texto */
+    max-width: 900px;
+    
+    /* margin: 0 auto: Centra el contenedor horizontalmente */
+    margin: 0 auto;
+    
+    /* text-align: center: Centra el texto horizontalmente */
+    text-align: center;
+    
+    /* background-color: #ffffff: Fondo blanco para la tarjeta de contenido */
+    background-color: #ffffff;
+    
+    /* padding: 3rem: Relleno interno grande */
+    padding: 3rem;
+    
+    /* border-radius: 20px: Bordes redondeados */
+    border-radius: 20px;
+    
+    /* box-shadow: Sombra suave que separa el contenido del fondo */
+    box-shadow: 0 5px 25px rgba(139, 154, 127, 0.08);
+}
+
+/**
+ * .contenido-sobre p: Estilos para los párrafos de la sección "Sobre Nosotros"
+ */
+.contenido-sobre p {
+    /* font-size: 1.15rem: Tamaño de fuente ligeramente mayor que el texto normal */
+    font-size: 1.15rem;
+    
+    /* color: #5a5a5a: Color gris oscuro para el texto */
+    color: #5a5a5a;
+    
+    /* margin-bottom: 1.8rem: Espacio entre párrafos */
+    margin-bottom: 1.8rem;
+    
+    /* line-height: 1.9: Interlineado amplio para mejor legibilidad */
+    line-height: 1.9;
+    
+    /* font-weight: 400: Peso normal (no negrita) */
+    font-weight: 400;
+}
+
+/* ============================================
+   SECCIÓN DE SERVICIOS DE BELLEZA
+   ============================================ */
+
+/**
+ * .servicios: Fondo de la sección de servicios
+ */
+.servicios {
+    /* background: linear-gradient: Gradiente gris muy suave como fondo */
+    background: linear-gradient(to bottom, #fafafa 0%, #f5f5f5 100%);
+}
+
+/**
+ * .grid-servicios: Contenedor con diseño de grid para las tarjetas de servicios
+ * CSS Grid crea un diseño responsivo que se adapta automáticamente
+ */
+.grid-servicios {
+    /* display: grid: Activa CSS Grid para organizar las tarjetas */
+    display: grid;
+    
+    /* grid-template-columns: Crea columnas automáticas */
+    /* repeat(auto-fit, minmax(320px, 1fr)): Crea tantas columnas como quepan */
+    /* Cada columna tiene mínimo 320px y máximo 1fr (fracción del espacio disponible) */
+    /* Si hay espacio, se ajustan automáticamente */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    
+    /* gap: 2.5rem: Espacio entre las tarjetas (grid gap) */
+    gap: 2.5rem;
+    
+    /* margin-top: 3.5rem: Espacio superior antes del grid */
+    margin-top: 3.5rem;
+}
+
+/**
+ * .tarjeta-servicio: Cada tarjeta individual que muestra un servicio (Maquillaje, Peinados, etc.)
+ */
+.tarjeta-servicio {
+    /* background-color: #ffffff: Fondo blanco para la tarjeta */
+    background-color: #ffffff;
+    
+    /* padding: 3rem 2.5rem: Relleno interno grande */
+    padding: 3rem 2.5rem;
+    
+    /* border-radius: 24px: Bordes muy redondeados */
+    border-radius: 24px;
+    
+    /* text-align: center: Centra el contenido (texto e icono) */
+    text-align: center;
+    
+    /* box-shadow: Sombra suave que da profundidad */
+    box-shadow: 0 6px 25px rgba(139, 154, 127, 0.1);
+    
+    /* transition: Transición suave con curva de animación personalizada */
+    /* cubic-bezier: Curva de animación más natural */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* border: Borde sutil verde */
+    border: 1px solid rgba(157, 184, 146, 0.1);
+}
+
+/* Estado hover: Cuando el usuario pasa el mouse sobre la tarjeta */
+.tarjeta-servicio:hover {
+    /* transform: translateY(-8px): Mueve la tarjeta 8px hacia arriba */
+    /* Crea efecto de "levitación" */
+    transform: translateY(-8px);
+    
+    /* box-shadow: Sombra más pronunciada para mayor efecto de elevación */
+    box-shadow: 0 12px 35px rgba(139, 154, 127, 0.15);
+    
+    /* border-color: Borde más visible */
+    border-color: rgba(157, 184, 146, 0.3);
+}
+
+/**
+ * .icono-servicio: Contenedor para los emojis/iconos de cada servicio
+ */
+.icono-servicio {
+    /* font-size: 3.5rem: Tamaño muy grande para los emojis */
+    font-size: 3.5rem;
+    
+    /* margin-bottom: 1.5rem: Espacio inferior antes del título */
+    margin-bottom: 1.5rem;
+    
+    /* display: block: Hace que el icono sea un elemento de bloque */
+    display: block;
+    
+    /* filter: drop-shadow: Sombra del icono para darle profundidad */
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/**
+ * .tarjeta-servicio h3: Título de cada servicio (Maquillaje, Peinados, etc.)
+ */
+.tarjeta-servicio h3 {
+    /* color: #7a9570: Color verde oscuro */
+    color: #7a9570;
+    
+    /* font-size: 1.6rem: Tamaño de fuente grande */
+    font-size: 1.6rem;
+    
+    /* margin-bottom: 1.2rem: Espacio inferior antes de la descripción */
+    margin-bottom: 1.2rem;
+    
+    /* font-weight: 600: Texto semi-negrita */
+    font-weight: 600;
+    
+    /* letter-spacing: -0.3px: Reduce el espacio entre letras */
+    letter-spacing: -0.3px;
+}
+
+/**
+ * .tarjeta-servicio p: Descripción de cada servicio
+ */
+.tarjeta-servicio p {
+    /* color: #6b6b6b: Color gris para el texto descriptivo */
+    color: #6b6b6b;
+    
+    /* line-height: 1.8: Interlineado amplio para mejor legibilidad */
+    line-height: 1.8;
+    
+    /* font-size: 1rem: Tamaño de fuente base */
+    font-size: 1rem;
+    
+    /* font-weight: 400: Peso normal (no negrita) */
+    font-weight: 400;
+}
+
+/* ============================================
+   SECCIÓN "CÓMO AYUDAR"
+   ============================================ */
+
+/**
+ * .como-ayudar: Fondo de la sección "Cómo Ayudar"
+ */
+.como-ayudar {
+    /* background: linear-gradient: Gradiente gris muy suave (igual que servicios) */
+    background: linear-gradient(to bottom, #fafafa 0%, #f5f5f5 100%);
+}
+
+/**
+ * .grid-ayuda: Contenedor con diseño de grid para las tarjetas de formas de ayudar
+ */
+.grid-ayuda {
+    /* display: grid: Activa CSS Grid */
+    display: grid;
+    
+    /* grid-template-columns: Columnas automáticas con mínimo 270px */
+    /* minmax(270px, 1fr): Cada columna mínimo 270px, máximo 1fr del espacio disponible */
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    
+    /* gap: 2.5rem: Espacio entre las tarjetas */
+    gap: 2.5rem;
+    
+    /* margin-top: 3.5rem: Espacio superior antes del grid */
+    margin-top: 3.5rem;
+}
+
+/**
+ * .tarjeta-ayuda: Cada tarjeta individual que muestra una forma de ayudar
+ * (Donar Tiempo, Medicamentos, Cuidado Temporal, Donaciones Económicas)
+ */
+.tarjeta-ayuda {
+    /* background-color: #ffffff: Fondo blanco */
+    background-color: #ffffff;
+    
+    /* padding: 2.8rem 2.2rem: Relleno interno */
+    padding: 2.8rem 2.2rem;
+    
+    /* border-radius: 22px: Bordes redondeados */
+    border-radius: 22px;
+    
+    /* text-align: center: Centra el contenido */
+    text-align: center;
+    
+    /* box-shadow: Sombra suave */
+    box-shadow: 0 6px 25px rgba(139, 154, 127, 0.1);
+    
+    /* transition: Transición suave con curva personalizada */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* border: Borde sutil verde */
+    border: 1px solid rgba(157, 184, 146, 0.1);
+}
+
+/* Estado hover: Efecto de elevación al pasar el mouse */
+.tarjeta-ayuda:hover {
+    /* transform: translateY(-8px): Levanta la tarjeta 8px */
+    transform: translateY(-8px);
+    
+    /* box-shadow: Sombra más pronunciada */
+    box-shadow: 0 12px 35px rgba(139, 154, 127, 0.15);
+    
+    /* border-color: Borde más visible */
+    border-color: rgba(157, 184, 146, 0.3);
+}
+
+/**
+ * .icono-ayuda: Contenedor para los emojis/iconos de cada forma de ayudar
+ */
+.icono-ayuda {
+    /* font-size: 2.8rem: Tamaño grande para los emojis */
+    font-size: 2.8rem;
+    
+    /* margin-bottom: 1.3rem: Espacio inferior */
+    margin-bottom: 1.3rem;
+    
+    /* display: block: Elemento de bloque */
+    display: block;
+    
+    /* filter: drop-shadow: Sombra del icono */
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/**
+ * .tarjeta-ayuda h3: Título de cada forma de ayudar
+ */
+.tarjeta-ayuda h3 {
+    /* color: #7a9570: Color verde oscuro */
+    color: #7a9570;
+    
+    /* font-size: 1.4rem: Tamaño de fuente grande */
+    font-size: 1.4rem;
+    
+    /* margin-bottom: 1.2rem: Espacio inferior */
+    margin-bottom: 1.2rem;
+    
+    /* font-weight: 600: Texto semi-negrita */
+    font-weight: 600;
+    
+    /* letter-spacing: -0.3px: Espaciado compacto */
+    letter-spacing: -0.3px;
+}
+
+/**
+ * .tarjeta-ayuda p: Descripción de cada forma de ayudar
+ */
+.tarjeta-ayuda p {
+    /* color: #6b6b6b: Color gris */
+    color: #6b6b6b;
+    
+    /* line-height: 1.8: Interlineado amplio */
+    line-height: 1.8;
+    
+    /* font-size: 1rem: Tamaño base */
+    font-size: 1rem;
+    
+    /* font-weight: 400: Peso normal */
+    font-weight: 400;
+}
+
+/* ============================================
+   FORMULARIO DE REGISTRO
+   ============================================ */
+
+/**
+ * .registro: Sección que contiene el formulario de registro
+ */
+.registro {
+    /* background: linear-gradient: Fondo con gradiente verde suave */
+    /* to bottom: Gradiente de arriba hacia abajo */
+    background: linear-gradient(to bottom, #f8f9f7 0%, #f5f7f3 100%);
+}
+
+/**
+ * .formulario-registro: Contenedor principal del formulario
+ */
+.formulario-registro {
+    /* max-width: 680px: Limita el ancho del formulario para mejor legibilidad */
+    max-width: 680px;
+    
+    /* margin: 0 auto: Centra el formulario horizontalmente */
+    margin: 0 auto;
+    
+    /* background: linear-gradient: Fondo con gradiente blanco muy sutil */
+    background: linear-gradient(135deg, #ffffff 0%, #fafbf9 100%);
+    
+    /* padding: 3.5rem 3rem: Relleno interno grande para dar espacio al contenido */
+    padding: 3.5rem 3rem;
+    
+    /* border-radius: 28px: Bordes muy redondeados (forma de píldora) */
+    border-radius: 28px;
+    
+    /* box-shadow: Sombra suave que da profundidad al formulario */
+    box-shadow: 0 8px 35px rgba(157, 184, 146, 0.1);
+    
+    /* border: Borde sutil verde */
+    border: 1px solid rgba(157, 184, 146, 0.12);
+    
+    /* backdrop-filter: blur(10px): Efecto de desenfoque del fondo */
+    backdrop-filter: blur(10px);
+}
+
+/**
+ * .grupo-formulario: Contenedor para cada campo del formulario (label + input)
+ */
+.grupo-formulario {
+    /* margin-bottom: 2rem: Espacio entre cada campo del formulario */
+    margin-bottom: 2rem;
+}
+
+/* Último grupo de formulario: Más espacio antes del botón */
+.grupo-formulario:last-of-type {
+    margin-bottom: 2.5rem;
+}
+
+/**
+ * .grupo-formulario label: Etiquetas descriptivas de cada campo
+ */
+.grupo-formulario label {
+    /* display: block: Hace que el label ocupe toda la línea (no inline) */
+    display: block;
+    
+    /* margin-bottom: 0.8rem: Espacio entre el label y el input */
+    margin-bottom: 0.8rem;
+    
+    /* color: #6b7a5f: Color verde grisáceo oscuro */
+    color: #6b7a5f;
+    
+    /* font-weight: 600: Texto semi-negrita */
+    font-weight: 600;
+    
+    /* font-size: 1rem: Tamaño de fuente base */
+    font-size: 1rem;
+    
+    /* letter-spacing: 0.3px: Espaciado entre letras ligeramente aumentado */
+    letter-spacing: 0.3px;
+}
+
+/**
+ * Inputs, selects y textareas: Estilos comunes para todos los campos de entrada
+ */
+.grupo-formulario input,
+.grupo-formulario select,
+.grupo-formulario textarea {
+    /* width: 100%: Ocupa todo el ancho disponible del contenedor */
+    width: 100%;
+    
+    /* padding: 16px 20px: Relleno interno (vertical y horizontal) */
+    padding: 16px 20px;
+    
+    /* border: 2px solid: Borde verde semi-transparente */
+    border: 2px solid rgba(157, 184, 146, 0.25);
+    
+    /* border-radius: 16px: Bordes redondeados */
+    border-radius: 16px;
+    
+    /* font-size: 1rem: Tamaño de fuente legible */
+    font-size: 1rem;
+    
+    /* font-family: inherit: Hereda la fuente del elemento padre */
+    font-family: inherit;
+    
+    /* transition: all 0.3s ease: Transición suave para todos los cambios */
+    transition: all 0.3s ease;
+    
+    /* background-color: #ffffff: Fondo blanco */
+    background-color: #ffffff;
+    
+    /* color: #4a4a4a: Color del texto ingresado */
+    color: #4a4a4a;
+    
+    /* box-shadow: Sombra sutil para dar profundidad */
+    box-shadow: 0 2px 8px rgba(157, 184, 146, 0.05);
+}
+
+/* Estado hover: Cuando el usuario pasa el mouse sobre el campo */
+.grupo-formulario input:hover,
+.grupo-formulario select:hover,
+.grupo-formulario textarea:hover {
+    /* border-color: Borde más visible al pasar el mouse */
+    border-color: rgba(157, 184, 146, 0.35);
+    
+    /* box-shadow: Sombra más pronunciada */
+    box-shadow: 0 3px 12px rgba(157, 184, 146, 0.08);
+}
+
+/* Estado focus: Cuando el campo está activo (el usuario está escribiendo) */
+.grupo-formulario input:focus,
+.grupo-formulario select:focus,
+.grupo-formulario textarea:focus {
+    /* outline: none: Elimina el borde por defecto del navegador */
+    outline: none;
+    
+    /* border-color: #9db892: Borde verde más intenso cuando está enfocado */
+    border-color: #9db892;
+    
+    /* box-shadow: Sombra con efecto de "glow" (resplandor) verde */
+    /* 0 0 0 4px: Sombra interna que crea un efecto de anillo verde */
+    /* 0 4px 15px: Sombra externa normal */
+    box-shadow: 0 0 0 4px rgba(157, 184, 146, 0.12), 0 4px 15px rgba(157, 184, 146, 0.1);
+    
+    /* background-color: #ffffff: Mantiene el fondo blanco */
+    background-color: #ffffff;
+}
+
+/* Placeholder: Texto de ejemplo que aparece dentro del campo */
+.grupo-formulario input::placeholder,
+.grupo-formulario textarea::placeholder {
+    /* color: #a8a8a8: Color gris claro para el placeholder */
+    color: #a8a8a8;
+    
+    /* font-style: italic: Texto en cursiva para diferenciarlo del texto real */
+    font-style: italic;
+}
+
+/**
+ * .grupo-formulario select: Estilos específicos para los menús desplegables
+ */
+.grupo-formulario select {
+    /* cursor: pointer: Cambia el cursor a una mano al pasar sobre el select */
+    cursor: pointer;
+    
+    /* appearance: none: Elimina el estilo por defecto del navegador */
+    /* Esto permite personalizar completamente la apariencia */
+    appearance: none;
+    
+    /* background-image: Agrega una flecha personalizada usando SVG */
+    /* La flecha apunta hacia abajo y es del color verde del tema */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239db892' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    
+    /* background-repeat: no-repeat: La flecha no se repite */
+    background-repeat: no-repeat;
+    
+    /* background-position: right 18px center: Posiciona la flecha a la derecha */
+    background-position: right 18px center;
+    
+    /* background-size: 14px: Tamaño de la flecha */
+    background-size: 14px;
+    
+    /* padding-right: 45px: Espacio extra a la derecha para la flecha */
+    padding-right: 45px;
+}
+
+/**
+ * .grupo-formulario textarea: Estilos específicos para campos de texto multilínea
+ */
+.grupo-formulario textarea {
+    /* resize: vertical: Permite redimensionar solo verticalmente */
+    /* El usuario puede ajustar la altura arrastrando la esquina */
+    resize: vertical;
+    
+    /* min-height: 140px: Altura mínima del textarea */
+    min-height: 140px;
+    
+    /* line-height: 1.6: Interlineado para mejor legibilidad */
+    line-height: 1.6;
+}
+
+/**
+ * .boton-enviar: Botón principal para enviar el formulario
+ */
+.boton-enviar {
+    /* width: 100%: Ocupa todo el ancho disponible */
+    width: 100%;
+    
+    /* padding: 18px 32px: Relleno interno grande (vertical y horizontal) */
+    padding: 18px 32px;
+    
+    /* background: linear-gradient: Gradiente verde suave */
+    background: linear-gradient(135deg, #b5c9b0 0%, #c4d5c0 100%);
+    
+    /* color: #5a6b50: Color del texto del botón (verde oscuro) */
+    color: #5a6b50;
+    
+    /* border: Borde verde semi-transparente */
+    border: 2px solid rgba(157, 184, 146, 0.2);
+    
+    /* border-radius: 16px: Bordes redondeados */
+    border-radius: 16px;
+    
+    /* font-size: 1.1rem: Tamaño de fuente ligeramente mayor */
+    font-size: 1.1rem;
+    
+    /* font-weight: 600: Texto semi-negrita */
+    font-weight: 600;
+    
+    /* cursor: pointer: Cursor de mano al pasar sobre el botón */
+    cursor: pointer;
+    
+    /* transition: all 0.3s ease: Transición suave para todos los cambios */
+    transition: all 0.3s ease;
+    
+    /* box-shadow: Sombra que da profundidad al botón */
+    box-shadow: 0 4px 15px rgba(157, 184, 146, 0.2);
+    
+    /* margin-top: 0.5rem: Espacio superior antes del botón */
+    margin-top: 0.5rem;
+    
+    /* letter-spacing: 0.3px: Espaciado entre letras */
+    letter-spacing: 0.3px;
+}
+
+/* Estado hover: Cuando el usuario pasa el mouse sobre el botón */
+.boton-enviar:hover {
+    /* transform: translateY(-2px): Mueve el botón 2px hacia arriba */
+    /* Crea un efecto de "elevación" */
+    transform: translateY(-2px);
+    
+    /* box-shadow: Sombra más pronunciada para mayor efecto de elevación */
+    box-shadow: 0 6px 22px rgba(157, 184, 146, 0.3);
+    
+    /* background: Gradiente más oscuro */
+    background: linear-gradient(135deg, #a8c0a2 0%, #b5c9b0 100%);
+    
+    /* border-color: Borde más visible */
+    border-color: rgba(157, 184, 146, 0.3);
+    
+    /* color: Texto más oscuro */
+    color: #4f5f45;
+}
+
+/* Estado active: Cuando el usuario hace clic en el botón */
+.boton-enviar:active {
+    /* transform: translateY(0): Vuelve el botón a su posición original */
+    /* Crea un efecto de "presionado" */
+    transform: translateY(0);
+    
+    /* box-shadow: Sombra más pequeña (efecto de estar presionado) */
+    box-shadow: 0 3px 12px rgba(157, 184, 146, 0.25);
+}
+
+/* Estado focus: Cuando el botón está enfocado (navegación con teclado) */
+.boton-enviar:focus {
+    /* outline: none: Elimina el borde por defecto del navegador */
+    outline: none;
+    
+    /* box-shadow: Sombra con efecto de "glow" (resplandor) verde */
+    /* Mejora la accesibilidad para usuarios que navegan con teclado */
+    box-shadow: 0 0 0 4px rgba(157, 184, 146, 0.15), 0 6px 22px rgba(157, 184, 146, 0.3);
+}
+
+/* ============================================
+   SECCIÓN DE CONTACTO
+   ============================================ */
+
+/**
+ * .contacto: Fondo de la sección de contacto
+ */
+.contacto {
+    /* background: linear-gradient: Gradiente verde muy suave */
+    background: linear-gradient(to bottom, #f8f9f7 0%, #f5f7f3 100%);
+}
+
+/**
+ * .contenedor-contacto: Contenedor con diseño de grid de 2 columnas
+ * Una columna para el formulario de contacto, otra para la información
+ */
+.contenedor-contacto {
+    /* max-width: 1000px: Limita el ancho del contenedor */
+    max-width: 1000px;
+    
+    /* margin: 3rem auto 0: Espacio superior (3rem), centrado horizontalmente */
+    margin: 3rem auto 0;
+    
+    /* display: grid: Activa CSS Grid */
+    display: grid;
+    
+    /* grid-template-columns: 1fr 1fr: Crea 2 columnas de igual ancho */
+    /* 1fr = una fracción del espacio disponible (50% cada una) */
+    grid-template-columns: 1fr 1fr;
+    
+    /* gap: 3rem: Espacio entre las dos columnas */
+    gap: 3rem;
+    
+    /* align-items: start: Alinea los elementos al inicio verticalmente */
+    align-items: start;
+}
+
+/**
+ * .formulario-contacto: Estilos para el formulario de contacto (similar al de registro)
+ * Nota: Este formulario actualmente no tiene funcionalidad backend implementada
+ */
+.formulario-contacto {
+    /* Estilos similares al formulario de registro: fondo blanco, bordes redondeados, sombra */
+    background: linear-gradient(135deg, #ffffff 0%, #fafbf9 100%);
+    padding: 3rem;
+    border-radius: 24px;
+    box-shadow: 0 8px 35px rgba(157, 184, 146, 0.1);
+    border: 1px solid rgba(157, 184, 146, 0.12);
+    backdrop-filter: blur(10px);
+}
+
+/**
+ * .grupo-formulario-contacto: Contenedor para cada campo del formulario de contacto
+ * Similar a .grupo-formulario pero con estilos ligeramente diferentes
+ */
+.grupo-formulario-contacto {
+    /* margin-bottom: 1.8rem: Espacio entre campos */
+    margin-bottom: 1.8rem;
+}
+
+/* Último grupo: Más espacio antes del botón */
+.grupo-formulario-contacto:last-of-type {
+    margin-bottom: 2.5rem;
+}
+
+/* Labels, inputs y textarea del formulario de contacto: Estilos similares al formulario de registro */
+.grupo-formulario-contacto label {
+    display: block;
+    margin-bottom: 0.8rem;
+    color: #6b7a5f;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.3px;
+}
+
+.grupo-formulario-contacto input,
+.grupo-formulario-contacto textarea {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid rgba(157, 184, 146, 0.25);
+    border-radius: 16px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background-color: #ffffff;
+    color: #4a4a4a;
+    box-shadow: 0 2px 8px rgba(157, 184, 146, 0.05);
+}
+
+/* Estados hover y focus: Similar al formulario de registro */
+.grupo-formulario-contacto input:hover,
+.grupo-formulario-contacto textarea:hover {
+    border-color: rgba(157, 184, 146, 0.35);
+    box-shadow: 0 3px 12px rgba(157, 184, 146, 0.08);
+}
+
+.grupo-formulario-contacto input:focus,
+.grupo-formulario-contacto textarea:focus {
+    outline: none;
+    border-color: #9db892;
+    box-shadow: 0 0 0 4px rgba(157, 184, 146, 0.12), 0 4px 15px rgba(157, 184, 146, 0.1);
+    background-color: #ffffff;
+}
+
+.grupo-formulario-contacto input::placeholder,
+.grupo-formulario-contacto textarea::placeholder {
+    color: #a8a8a8;
+    font-style: italic;
+}
+
+.grupo-formulario-contacto textarea {
+    resize: vertical;
+    min-height: 160px;
+    line-height: 1.6;
+}
+
+/* Botón de envío del formulario de contacto: Estilos similares al botón de registro */
+.boton-enviar-contacto {
+    width: 100%;
+    padding: 18px 32px;
+    background: linear-gradient(135deg, #b5c9b0 0%, #c4d5c0 100%);
+    color: #5a6b50;
+    border: 2px solid rgba(157, 184, 146, 0.2);
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(157, 184, 146, 0.2);
+    letter-spacing: 0.3px;
+}
+
+.boton-enviar-contacto:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(157, 184, 146, 0.3);
+    background: linear-gradient(135deg, #a8c0a2 0%, #b5c9b0 100%);
+    border-color: rgba(157, 184, 146, 0.3);
+    color: #4f5f45;
+}
+
+.boton-enviar-contacto:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 12px rgba(157, 184, 146, 0.25);
+}
+
+.boton-enviar-contacto:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(157, 184, 146, 0.15), 0 6px 22px rgba(157, 184, 146, 0.3);
+}
+
+/**
+ * .datos-contacto: Contenedor para la información de contacto (redes sociales, etc.)
+ */
+.datos-contacto {
+    /* Estilos similares al formulario: fondo blanco, bordes redondeados, sombra */
+    background: linear-gradient(135deg, #ffffff 0%, #fafbf9 100%);
+    padding: 3rem;
+    border-radius: 24px;
+    box-shadow: 0 8px 35px rgba(157, 184, 146, 0.1);
+    border: 1px solid rgba(157, 184, 146, 0.12);
+    backdrop-filter: blur(10px);
+}
+
+/**
+ * .titulo-datos: Título de la sección de datos de contacto
+ */
+.titulo-datos {
+    color: #7a9570;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    letter-spacing: -0.3px;
+}
+
+/**
+ * .item-contacto: Cada item de información de contacto (icono + texto)
+ */
+.item-contacto {
+    /* display: flex: Usa Flexbox para alinear el icono y el texto horizontalmente */
+    display: flex;
+    
+    /* gap: 1.5rem: Espacio entre el icono y el texto */
+    gap: 1.5rem;
+    
+    /* margin-bottom: 2.5rem: Espacio entre items */
+    margin-bottom: 2.5rem;
+    
+    /* align-items: flex-start: Alinea los elementos al inicio verticalmente */
+    align-items: flex-start;
+}
+
+/* Último item: Sin margen inferior */
+.item-contacto:last-child {
+    margin-bottom: 0;
+}
+
+/**
+ * .icono-contacto: Contenedor para el emoji/icono de cada item de contacto
+ */
+.icono-contacto {
+    /* font-size: 2rem: Tamaño grande para el emoji */
+    font-size: 2rem;
+    
+    /* width y height: 50px: Tamaño fijo del contenedor del icono */
+    width: 50px;
+    height: 50px;
+    
+    /* display: flex: Para centrar el emoji dentro del contenedor */
+    display: flex;
+    
+    /* align-items y justify-content: center: Centra el emoji horizontal y verticalmente */
+    align-items: center;
+    justify-content: center;
+    
+    /* background: linear-gradient: Fondo verde muy claro para el contenedor */
+    background: linear-gradient(135deg, #e8f5e4 0%, #d4e8d0 100%);
+    
+    /* border-radius: 14px: Bordes redondeados */
+    border-radius: 14px;
+    
+    /* flex-shrink: 0: Evita que el icono se reduzca si hay poco espacio */
+    flex-shrink: 0;
+    
+    /* box-shadow: Sombra suave para dar profundidad */
+    box-shadow: 0 3px 12px rgba(157, 184, 146, 0.15);
+}
+
+/**
+ * .info-item: Contenedor para el texto de cada item de contacto
+ */
+.info-item {
+    /* flex: 1: Ocupa todo el espacio disponible restante */
+    flex: 1;
+}
+
+.info-item h4 {
+    color: #6b7a5f;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.2px;
+}
+
+/**
+ * .enlace-contacto: Enlaces dentro de la información de contacto
+ */
+.enlace-contacto {
+    color: #7a9570;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.enlace-contacto:hover {
+    color: #9db892;
+    text-decoration: underline;
+    transform: translateX(3px); /* Efecto de deslizamiento hacia la derecha */
+}
+
+/**
+ * .redes-contacto: Contenedor para los enlaces de redes sociales
+ */
+.redes-contacto {
+    /* display: flex: Flexbox para organizar los enlaces */
+    display: flex;
+    
+    /* flex-direction: column: Organiza los enlaces en columna (vertical) */
+    flex-direction: column;
+    
+    /* gap: 0.8rem: Espacio entre cada enlace de red social */
+    gap: 0.8rem;
+    
+    /* margin-top: 0.5rem: Espacio superior antes de los enlaces */
+    margin-top: 0.5rem;
+}
+
+/**
+ * .red-contacto: Estilos para cada enlace de red social (botones de Instagram, etc.)
+ */
+.red-contacto {
+    color: #7a9570;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    
+    /* padding: 0.6rem 1rem: Relleno interno para el botón */
+    padding: 0.6rem 1rem;
+    
+    /* background-color: Fondo verde muy claro */
+    background-color: rgba(157, 184, 146, 0.08);
+    
+    /* border-radius: 12px: Bordes redondeados */
+    border-radius: 12px;
+    
+    /* border: Borde sutil verde */
+    border: 1px solid rgba(157, 184, 146, 0.15);
+    
+    /* transition: Transición suave para los efectos hover */
+    transition: all 0.3s ease;
+    
+    /* display: inline-block: Permite que el ancho se ajuste al contenido */
+    display: inline-block;
+    
+    /* width: fit-content: El ancho se ajusta al contenido del texto */
+    width: fit-content;
+}
+
+/* Estado hover: Efecto al pasar el mouse sobre el enlace de red social */
+.red-contacto:hover {
+    background-color: rgba(157, 184, 146, 0.15);
+    border-color: rgba(157, 184, 146, 0.3);
+    color: #9db892;
+    transform: translateX(5px); /* Desliza el botón hacia la derecha */
+    box-shadow: 0 2px 8px rgba(157, 184, 146, 0.2);
+}
+
+/* ============================================
+   PIE DE PÁGINA (FOOTER)
+   ============================================ */
+
+/**
+ * .footer: Pie de página con fondo verde y texto blanco
+ */
+.footer {
+    /* background: linear-gradient: Gradiente verde oscuro (contraste con el resto del sitio) */
+    background: linear-gradient(135deg, #7a9570 0%, #8ca881 100%);
+    
+    /* color: white: Texto blanco para contraste con el fondo verde oscuro */
+    color: white;
+    
+    /* padding: 4rem 0 2rem: Relleno vertical grande (arriba) y menor (abajo) */
+    padding: 4rem 0 2rem;
+    
+    /* box-shadow: Sombra superior (negativa) que da profundidad */
+    /* 0 -4px 20px: sin desplazamiento horizontal, 4px hacia arriba, 20px de difuminado */
+    box-shadow: 0 -4px 20px rgba(122, 149, 112, 0.2);
+}
+
+/**
+ * .contenido-footer: Contenedor principal del footer con Flexbox
+ */
+.contenido-footer {
+    /* display: flex: Activa Flexbox para organizar los elementos */
+    display: flex;
+    
+    /* justify-content: space-between: Distribuye el espacio entre los elementos */
+    /* Info del footer a la izquierda, redes sociales a la derecha */
+    justify-content: space-between;
+    
+    /* align-items: flex-start: Alinea los elementos al inicio verticalmente */
+    align-items: flex-start;
+    
+    /* flex-wrap: wrap: Permite que los elementos se envuelvan en pantallas pequeñas */
+    flex-wrap: wrap;
+    
+    /* gap: 3rem: Espacio entre los elementos */
+    gap: 3rem;
+    
+    /* margin-bottom: 2.5rem: Espacio inferior antes de la sección de derechos */
+    margin-bottom: 2.5rem;
+}
+
+/**
+ * .info-footer h3: Título "EstiloPet" en el footer
+ */
+.info-footer h3 {
+    margin-bottom: 0.8rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+/**
+ * .info-footer p: Descripción en el footer
+ */
+.info-footer p {
+    /* color: rgba(255, 255, 255, 0.9): Blanco semi-transparente (90% opaco) */
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/**
+ * .redes-sociales h4: Título "Síguenos" en el footer
+ */
+.redes-sociales h4 {
+    margin-bottom: 1.2rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/**
+ * .iconos-redes: Contenedor para los enlaces de redes sociales en el footer
+ */
+.iconos-redes {
+    /* display: flex: Flexbox para organizar los enlaces horizontalmente */
+    display: flex;
+    
+    /* gap: 1rem: Espacio entre cada enlace */
+    gap: 1rem;
+    
+    /* flex-wrap: wrap: Permite que los enlaces se envuelvan si no hay espacio */
+    flex-wrap: wrap;
+}
+
+/**
+ * .red-social: Estilos para cada enlace de red social en el footer
+ */
+.red-social {
+    /* color: white: Texto blanco */
+    color: white;
+    text-decoration: none;
+    
+    /* padding: 0.7rem 1.3rem: Relleno interno para el botón */
+    padding: 0.7rem 1.3rem;
+    
+    /* background-color: rgba(255, 255, 255, 0.15): Fondo blanco semi-transparente */
+    /* Crea un efecto "glassmorphism" */
+    background-color: rgba(255, 255, 255, 0.15);
+    
+    /* border-radius: 10px: Bordes redondeados */
+    border-radius: 10px;
+    
+    /* transition: Transición suave para los efectos hover */
+    transition: all 0.3s ease;
+    
+    font-size: 0.95rem;
+    font-weight: 500;
+    
+    /* backdrop-filter: blur(10px): Efecto de desenfoque del fondo */
+    backdrop-filter: blur(10px);
+    
+    /* border: Borde blanco semi-transparente */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Estado hover: Efecto al pasar el mouse sobre el enlace de red social */
+.red-social:hover {
+    /* background-color: Fondo más opaco */
+    background-color: rgba(255, 255, 255, 0.25);
+    
+    /* transform: translateY(-2px): Levanta el botón 2px */
+    transform: translateY(-2px);
+    
+    /* box-shadow: Sombra más pronunciada */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/**
+ * .derechos: Sección de derechos de autor en el footer
+ */
+.derechos {
+    /* text-align: center: Centra el texto horizontalmente */
+    text-align: center;
+    
+    /* padding-top: 2.5rem: Relleno superior (separación de la sección anterior) */
+    padding-top: 2.5rem;
+    
+    /* border-top: Borde superior blanco semi-transparente que separa visualmente */
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/**
+ * .derechos p: Párrafos de derechos de autor
+ */
+.derechos p {
+    /* color: rgba(255, 255, 255, 0.85): Blanco semi-transparente (85% opaco) */
+    color: rgba(255, 255, 255, 0.85);
+    
+    /* margin-bottom: 0.5rem: Espacio entre párrafos */
+    margin-bottom: 0.5rem;
+    
+    /* font-size: 0.95rem: Tamaño de fuente ligeramente menor */
+    font-size: 0.95rem;
+}
+
+/* ============================================
+   FIN DEL ARCHIVO CSS
+   ============================================ */
+
